@@ -1,0 +1,62 @@
+<div class="container w-50">
+
+  <h2 class="mt-2">Student Grade Book</h2>
+  <div class="container mt-4 d-flex gap-2">
+    <h3 class="btn btn-primary"> Total Students: {{ totalStudents() }}</h3>
+    <h4 class="btn btn-success"> Pass Students: {{ passStudents() }}</h4>
+    <h4 class="btn btn-danger"> Fail Students: {{ failStudents() }}</h4>
+  </div>
+
+  <hr>
+
+  <form [formGroup]="studentForm" (ngSubmit)="addGrade()" class="container mt-4">
+    <h3 class="mb-3">Add Student Details</h3>
+    
+    <input class="form-control mt-2" type="text" 
+          formControlName="name" placeholder="Student Name">
+    <small class="text-danger" *ngIf="studentForm.get('name')?.invalid && studentForm.get('name')?.touched">
+      Name is required (min 3 chars).
+    </small>
+
+    <select class="form-select mt-2" formControlName="subject">
+      <option *ngFor="let sub of subjects" [value]="sub">{{ sub }}</option>
+    </select>
+
+    <input class="form-control mt-2" type="number" 
+          formControlName="marks" placeholder="Student Marks">
+
+    <button class="btn btn-dark mt-2" type="submit" [disabled]="studentForm.invalid">
+      Add Student
+    </button>
+  </form>
+
+  <hr>
+
+  <div class="container mt-4">
+    <h2>Student Records</h2>
+    <div class="table-container mt-2" style="height: 300px; overflow-y: auto;">
+      <table class="table table-hover">
+        <thead class="table-dark" style="position: sticky; top: 0; z-index: 1;">
+          <tr>
+            <th scope="col">S.No</th>
+            <th scope="col">Name</th>
+            <th scope="col">Subject</th>
+            <th scope="col">Marks</th>
+            <th scope="col">Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let student of students; let i = index" 
+              [ngClass]="{ 'table-success': student.result === 'pass', 'table-danger': student.result === 'fail' }">
+            <th scope="row">{{ i + 1 }}</th>
+            <td>{{ student.name | titlecase }}</td>
+            <td>{{ student.subject }}</td>
+            <td>{{ student.marks }}</td>
+            <td>{{ student.result | uppercase }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+

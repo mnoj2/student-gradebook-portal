@@ -1,0 +1,12 @@
+[
+  { "name": "Alice Johnson", "subject": "Mathematics", "marks": 85, "result": "pass" },
+  { "name": "Bob Smith", "subject": "Physics", "marks": 22, "result": "fail" },
+  { "name": "Charlie Davis", "subject": "Chemistry", "marks": 45, "result": "pass" },
+  { "name": "Diana Prince", "subject": "History", "marks": 15, "result": "fail" },
+  { "name": "Ethan Hunt", "subject": "Biology", "marks": 92, "result": "pass" },
+  { "name": "Fiona Gallagher", "subject": "Mathematics", "marks": 30, "result": "pass" },
+  { "name": "George Miller", "subject": "Physics", "marks": 12, "result": "fail" },
+  { "name": "Hannah Abbott", "subject": "Chemistry", "marks": 67, "result": "pass" },
+  { "name": "Ian Wright", "subject": "History", "marks": 24, "result": "fail" },
+  { "name": "Jenny Slate", "subject": "Biology", "marks": 55, "result": "pass" }
+]

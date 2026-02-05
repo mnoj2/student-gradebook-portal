@@ -1,0 +1,16 @@
+.card {
+    width: 350px;
+    border: 2px solid black;
+
+    .form-label {
+        font-weight: 500;
+    }
+    .form-control {
+        border-width: 2px;
+    }
+}
+.form-control:focus {
+  border-color: black;
+  box-shadow: none; 
+  border-width: 2px;
+}
